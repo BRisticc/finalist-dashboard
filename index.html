@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UltimaPeak — Head of CRO · Finalist Dashboard</title>
+<style>
+  :root{
+    --bg:#080b16; --bg2:#0d1224;
+    --panel:#121a30; --panel2:#0f1628; --line:#232e4d; --line2:#2c3a60;
+    --ink:#f2f5ff; --muted:#9fadd0; --dim:#6f7ea3;
+    --ak:#2dd4bf; --em:#a78bfa; --hi:#f6b93b; --br:#5aa2ff;
+    --good:#34d399; --warn:#f6c453; --bad:#f4737b;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;
+    background:
+      radial-gradient(900px 520px at 82% -8%,rgba(124,92,255,.16),transparent 60%),
+      radial-gradient(760px 460px at 12% 4%,rgba(45,212,191,.10),transparent 60%),
+      linear-gradient(180deg,var(--bg2),var(--bg));
+    color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;padding:38px 30px 64px}
+  .wrap{max-width:1300px;margin:0 auto}
+  .eyebrow{font-size:11.5px;letter-spacing:2.4px;text-transform:uppercase;color:var(--ak);font-weight:700}
+  h1{font-size:29px;margin:6px 0 0;letter-spacing:.2px;font-weight:800}
+  .sub{color:var(--muted);font-size:14px;margin-top:6px}
+  .chips{display:flex;flex-wrap:wrap;gap:9px;margin:20px 0 4px}
+  .chip{background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,0));
+    border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:12.5px;color:var(--muted)}
+  .chip b{color:var(--ink);font-weight:600}
+  .section-title{font-size:12px;letter-spacing:1.8px;text-transform:uppercase;color:var(--muted);
+    margin:40px 0 15px;font-weight:800;display:flex;align-items:center;gap:12px}
+  .section-title::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .card{background:linear-gradient(180deg,var(--panel) 0%,var(--panel2) 100%);
+    border:1px solid var(--line);border-radius:20px;padding:22px 22px 20px;position:relative;overflow:hidden;
+    transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+  .card:hover{transform:translateY(-3px);border-color:var(--line2);box-shadow:0 18px 46px rgba(0,0,0,.42)}
+  .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c)}
+  .card::after{content:"";position:absolute;right:-70px;top:-70px;width:200px;height:200px;border-radius:50%;
+    background:var(--c);opacity:.10;filter:blur(26px)}
+  .card.ak{--c:var(--ak)} .card.em{--c:var(--em)} .card.hi{--c:var(--hi)} .card.br{--c:var(--br)}
+  .rank{position:absolute;top:16px;right:18px;font-size:11px;font-weight:800;letter-spacing:.5px;
+    color:var(--c);background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:999px;padding:3px 9px}
+  .chead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding-right:74px}
+  .name{font-size:20px;font-weight:800;margin:0}
+  .arch{color:var(--c);font-size:12.5px;font-weight:700;margin-top:3px}
+  .loc{color:var(--dim);font-size:12px;margin-top:6px}
+  .loc .ok{color:var(--good);font-weight:700}
+  .score{position:absolute;right:20px;top:44px;text-align:right}
+  .score .big{font-size:33px;font-weight:900;line-height:1;color:#fff}
+  .score .big span{font-size:15px;color:var(--muted);font-weight:700}
+  .score .ten{font-size:12px;color:var(--c);font-weight:800;margin-top:4px;letter-spacing:.3px}
+
+  .bars{margin:16px 0 2px}
+  .bar{display:grid;grid-template-columns:120px 1fr 32px;align-items:center;gap:10px;margin:7px 0}
+  .bar .lab{font-size:11.5px;color:var(--muted)}
+  .track{height:8px;background:#0b1120;border-radius:8px;overflow:hidden;border:1px solid rgba(255,255,255,.03)}
+  .fill{height:100%;border-radius:8px;background:linear-gradient(90deg,var(--c),color-mix(in srgb,var(--c) 55%,#fff))}
+  .bar .val{font-size:11px;color:var(--muted);text-align:right;font-weight:600}
+
+  .kv{margin-top:14px;font-size:13px}
+  .kv .row{display:flex;gap:9px;margin:8px 0}
+  .kv .ic{flex:none;width:16px;text-align:center;font-size:12px}
+  .kv .up .ic{color:var(--good)} .kv .rk .ic{color:var(--warn)}
+  .kv .txt{color:#dbe3f7} .kv .txt b{color:#fff}
+
+  .clients{display:flex;flex-wrap:wrap;gap:6px;margin-top:13px}
+  .cl{font-size:11px;background:#0c1426;border:1px solid var(--line);border-radius:7px;padding:3px 9px;color:var(--muted)}
+  .cl.hot{border-color:var(--c);color:#fff;background:color-mix(in srgb,var(--c) 12%,#0c1426)}
+
+  .bestif{margin-top:14px;background:rgba(255,255,255,.03);border:1px dashed var(--line2);border-radius:11px;
+    padding:10px 13px;font-size:12.5px;color:#d3dbf1}
+  .bestif b{color:var(--c)}
+
+  .links{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px;padding-top:13px;border-top:1px solid var(--line)}
+  a.lnk{display:inline-flex;align-items:center;gap:5px;text-decoration:none;font-size:11.5px;font-weight:600;
+    color:var(--muted);background:#0c1426;border:1px solid var(--line);border-radius:8px;padding:5px 10px;
+    transition:.15s}
+  a.lnk:hover{color:#fff;border-color:var(--c);background:color-mix(in srgb,var(--c) 14%,#0c1426)}
+  a.lnk .a{color:var(--c);font-weight:800}
+
+  table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);
+    border-radius:16px;overflow:hidden;font-size:13px}
+  th,td{padding:12px 12px;text-align:center;border-bottom:1px solid var(--line)}
+  th{background:var(--panel2);color:var(--muted);font-weight:700;font-size:12px}
+  td:first-child,th:first-child{text-align:left;color:var(--muted);font-weight:600}
+  tr:last-child td{border-bottom:none}
+  .cell{display:inline-block;min-width:32px;padding:3px 9px;border-radius:7px;font-weight:800;font-size:12px}
+  .g{background:rgba(52,211,153,.15);color:#7ff0c0}
+  .m{background:rgba(246,196,83,.15);color:#fcd97a}
+  .r{background:rgba(244,115,123,.15);color:#ffa9ad}
+  .win{outline:2px solid rgba(52,211,153,.7);outline-offset:-2px}
+
+  .lens{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:15px}
+  .lensbox{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--c);
+    border-radius:13px;padding:16px}
+  .lensbox.ak{--c:var(--ak)} .lensbox.em{--c:var(--em)} .lensbox.hi{--c:var(--hi)} .lensbox.br{--c:var(--br)}
+  .lensbox .q{font-size:12px;color:var(--dim);margin-bottom:8px;text-transform:uppercase;letter-spacing:.5px}
+  .lensbox .who{font-size:16px;font-weight:800;color:var(--c);margin-bottom:7px}
+  .lensbox p{margin:0;font-size:12.5px;color:#d3dbf1}
+
+  .refwrap{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+  .refbox{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 17px}
+  .refbox h4{margin:0 0 11px;font-size:12.5px;color:var(--ink);letter-spacing:.3px}
+  .refbox a{display:block;text-decoration:none;color:var(--muted);font-size:12.5px;padding:5px 0;
+    border-bottom:1px solid rgba(255,255,255,.04);transition:.15s}
+  .refbox a:last-child{border-bottom:none}
+  .refbox a:hover{color:#fff;padding-left:4px}
+  .refbox a .a{color:var(--ak);font-weight:800;margin-right:6px}
+
+  .foot{margin-top:36px;display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:center;
+    background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:16px;padding:17px 22px}
+  .foot .st{font-size:13px;color:var(--muted)} .foot .st b{color:var(--ink)}
+  .legend{font-size:11.5px;color:var(--dim);margin-top:12px;line-height:1.6}
+  @media(max-width:980px){.grid,.lens,.refwrap{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="eyebrow">UltimaPeak · Internal Hiring</div>
+  <h1>Head of CRO — Finalist Dashboard</h1>
+  <div class="sub">Our first internal CRO hire · moving from agency → in-house · 4 finalists to founder round · July 2026</div>
+
+  <div class="chips">
+    <div class="chip">Our spend <b>$1.3–2M/mo</b> → scaling <b>~$2.7M</b> ($100k/day)</div>
+    <div class="chip">Stack <b>Shopify + CheckoutChamp</b></div>
+    <div class="chip">Model <b>cold-traffic DR</b> · advertorial + listicle + quiz</div>
+    <div class="chip">Goal <b>subscription-first</b></div>
+    <div class="chip">Comp <b>$5–7k + aggressive performance</b> · all 4 aligned ✓</div>
+  </div>
+
+  <div class="section-title">The 4 Finalists</div>
+  <div class="grid">
+
+    <!-- AKANSHA -->
+    <div class="card ak">
+      <div class="rank">TIER 1 · #1</div>
+      <div class="chead">
+        <div>
+          <p class="name">Akansha Gupta</p>
+          <div class="arch">The Program Builder / Leader</div>
+          <div class="loc">Berlin (CET) · now: Zignaly · comp <span class="ok">✓ $5–7k</span></div>
+        </div>
+      </div>
+      <div class="score"><div class="big">4.6<span>/5</span></div><div class="ten">≈ 9/10</div></div>
+      <div class="bars">
+        <div class="bar"><div class="lab">CRO chops</div><div class="track"><div class="fill" style="width:100%"></div></div><div class="val">5.0</div></div>
+        <div class="bar"><div class="lab">Revenue thinking</div><div class="track"><div class="fill" style="width:100%"></div></div><div class="val">5.0</div></div>
+        <div class="bar"><div class="lab">Ownership</div><div class="track"><div class="fill" style="width:100%"></div></div><div class="val">5.0</div></div>
+        <div class="bar"><div class="lab">Fit / niche</div><div class="track"><div class="fill" style="width:80%"></div></div><div class="val">4.0</div></div>
+        <div class="bar"><div class="lab">DR / creative</div><div class="track"><div class="fill" style="width:80%"></div></div><div class="val">4.0</div></div>
+      </div>
+      <div class="kv">
+        <div class="row up"><div class="ic">▲</div><div class="txt"><b>Superpower:</b> elite pedigree (CXL, ex-VWO, Conversion Sciences); only one with a hard subscription $ win — <b>+17% sub CR, ~$90k/mo</b> (Transparent Labs). Already ran agency→in-house at an $85M DTC. Portfolio verified ✓.</div></div>
+        <div class="row rk"><div class="ic">▼</div><div class="txt"><b>Risk:</b> advertorial/DR was the gap — closed it in Round 2; heavy AI reliance (verify substance); recent role is fintech.</div></div>
+      </div>
+      <div class="clients">
+        <span class="cl hot">Freebird $85M grooming</span><span class="cl hot">Transparent Labs</span><span class="cl hot">Take Thesis</span><span class="cl">Dr. Squatch</span><span class="cl">Holland &amp; Barrett</span>
+      </div>
+      <div class="bestif"><b>Best when we need:</b> someone to own the function, build a team, and drive our subscription goal — with proof.</div>
+      <div class="links">
+        <a class="lnk" target="_blank" href="https://fathom.video/share/g9noCWx4o43PJDzCqVd5ePYjJprW2iqH"><span class="a">▶</span>Screening</a>
+        <a class="lnk" target="_blank" href="https://fathom.video/share/uZeEQesEM145nAgP6-rc1_5bgXYFcqBv"><span class="a">▶</span>Case study</a>
+        <a class="lnk" target="_blank" href="https://linkedin.com/in/akanshagupta-825ab6125"><span class="a">in</span>LinkedIn</a>
+        <a class="lnk" target="_blank" href="https://www.myfreebird.com/pages/lp1"><span class="a">↗</span>Portfolio (Freebird)</a>
+      </div>
+    </div>
+
+    <!-- EMANNUEL -->
+    <div class="card em">
+      <div class="rank">TIER 1 · #1</div>
+      <div class="chead">
+        <div>
+          <p class="name">Emannuel Tavares</p>
+          <div class="arch">The Strategist / Risk Sentinel</div>
+          <div class="loc">Brazil · now: SplitBase · comp <span class="ok">✓ $5–7k</span></div>
+        </div>
+      </div>
+      <div class="score"><div class="big">4.6<span>/5</span></div><div class="ten">≈ 9/10</div></div>
+      <div class="bars">
+        <div class="bar"><div class="lab">CRO chops</div><div class="track"><div class="fill" style="width:100%"></div></div><div class="val">5.0</div></div>
+        <div class="bar"><div class="lab">Revenue thinking</div><div class="track"><div class="fill" style="width:100%"></div></div><div class="val">5.0</div></div>
+        <div class="bar"><div class="lab">Ownership</div><div class="track"><div class="fill" style="width:80%"></div></div><div class="val">4.0</div></div>
+        <div class="bar"><div class="lab">Fit / niche</div><div class="track"><div class="fill" style="width:90%"></div></div><div class="val">4.5</div></div>
+        <div class="bar"><div class="lab">DR / creative</div><div class="track"><div class="fill" style="width:100%"></div></div><div class="val">5.0</div></div>
+      </div>
+      <div class="kv">
+        <div class="row up"><div class="ic">▲</div><div class="txt"><b>Superpower:</b> most sophisticated case study — structural + tracking-hygiene diagnosis, top-tier DR theory, profit-per-session rigor. <b>Proactively flagged compliance/account-ban as #1 risk.</b> Runs Marsman + Male MD.</div></div>
+        <div class="row rk"><div class="ic">▼</div><div class="txt"><b>Risk:</b> compliance-first philosophy vs our aggressive model that's working — may want to dial back what's crushing. Conflict/exclusivity (on Marsman now); short stints.</div></div>
+      </div>
+      <div class="clients">
+        <span class="cl hot">Marsman (direct + sister)</span><span class="cl hot">Male MD (ED)</span><span class="cl hot">Mosh subscription</span><span class="cl">City Beauty</span><span class="cl">Renpho</span>
+      </div>
+      <div class="bestif"><b>Best when we need:</b> strategic depth + a risk/compliance guardrail as we scale to $2.7M/mo (account ban = existential).</div>
+      <div class="links">
+        <a class="lnk" target="_blank" href="https://fathom.video/share/rrNdBwyJ5TQyYWRXJ1NK4Gfk2n94zpDi"><span class="a">▶</span>Screening</a>
+        <a class="lnk" target="_blank" href="https://fathom.video/share/xxoj4myfhx-Y4XTo-YzmTezEVezy3J2o"><span class="a">▶</span>Case study</a>
+        <a class="lnk" target="_blank" href="https://linkedin.com/in/emannueltavares"><span class="a">in</span>LinkedIn</a>
+        <a class="lnk" target="_blank" href="https://emannueltavares.lovable.app/"><span class="a">↗</span>Portfolio</a>
+      </div>
+    </div>
+
+    <!-- HICHEM -->
+    <div class="card hi">
+      <div class="rank">TIER 1 · #3</div>
+      <div class="chead">
+        <div>
+          <p class="name">Hichem Bennaceur</p>
+          <div class="arch">The Hands-On Operator / Exact-Niche</div>
+          <div class="loc">Algeria · now: own agency · comp <span class="ok">✓ $5–7k</span></div>
+        </div>
+      </div>
+      <div class="score"><div class="big">4.4<span>/5</span></div><div class="ten">≈ 8.5/10</div></div>
+      <div class="bars">
+        <div class="bar"><div class="lab">CRO chops</div><div class="track"><div class="fill" style="width:90%"></div></div><div class="val">4.5</div></div>
+        <div class="bar"><div class="lab">Revenue thinking</div><div class="track"><div class="fill" style="width:90%"></div></div><div class="val">4.5</div></div>
+        <div class="bar"><div class="lab">Ownership</div><div class="track"><div class="fill" style="width:70%"></div></div><div class="val">3.5</div></div>
+        <div class="bar"><div class="lab">Fit / niche</div><div class="track"><div class="fill" style="width:100%"></div></div><div class="val">5.0</div></div>
+        <div class="bar"><div class="lab">DR / creative</div><div class="track"><div class="fill" style="width:100%"></div></div><div class="val">5.0</div></div>
+      </div>
+      <div class="kv">
+        <div class="row up"><div class="ic">▲</div><div class="txt"><b>Superpower:</b> near-exact analog — <b>Forge Men</b> ($2M/mo men's DTC, CheckoutChamp, quiz, subscription). Knows CheckoutChamp better than anyone; software engineer, builds pages himself; sharp DR teardown.</div></div>
+        <div class="row rk"><div class="ic">▼</div><div class="txt"><b>Risk:</b> communication (broken English, rambly — "I fail with HR"); consultant pattern (own agency — full-time?); leadership depth (execution specialist, not team-builder).</div></div>
+      </div>
+      <div class="clients">
+        <span class="cl hot">Forge Men (direct)</span><span class="cl hot">CheckoutChamp expert</span><span class="cl">Grounding Co</span><span class="cl">House of Ayurveda</span>
+      </div>
+      <div class="bestif"><b>Best when we need:</b> someone to get in the seat and immediately crush our exact funnel — CheckoutChamp + men's-DR mastery.</div>
+      <div class="links">
+        <a class="lnk" target="_blank" href="https://fathom.video/share/meG9eXpAdHkN8PAK4Zxb2WZiFbi-EUja"><span class="a">▶</span>Screening</a>
+        <a class="lnk" target="_blank" href="https://fathom.video/share/cZ-XmHokzy13GfuDyx39BcyLyD4Qv-wC"><span class="a">▶</span>Case study</a>
+        <a class="lnk" target="_blank" href="https://linkedin.com/in/hichembennaceur-growth"><span class="a">in</span>LinkedIn</a>
+        <a class="lnk" target="_blank" href="https://hichembennaceur.framer.website/"><span class="a">↗</span>Portfolio</a>
+      </div>
+    </div>
+
+    <!-- BRUNO -->
+    <div class="card br">
+      <div class="rank">TIER 1 · #3</div>
+      <div class="chead">
+        <div>
+          <p class="name">Bruno Borges</p>
+          <div class="arch">The Senior Leader / Aggressive-DR Fit</div>
+          <div class="loc">Brazil · now: 180 Marketing (Head of CRO) · comp <span class="ok">✓ $5–7k</span></div>
+        </div>
+      </div>
+      <div class="score"><div class="big">4.4<span>/5</span></div><div class="ten">≈ 8/10</div></div>
+      <div class="bars">
+        <div class="bar"><div class="lab">CRO chops</div><div class="track"><div class="fill" style="width:90%"></div></div><div class="val">4.5</div></div>
+        <div class="bar"><div class="lab">Revenue thinking</div><div class="track"><div class="fill" style="width:80%"></div></div><div class="val">4.0</div></div>
+        <div class="bar"><div class="lab">Ownership</div><div class="track"><div class="fill" style="width:90%"></div></div><div class="val">4.5</div></div>
+        <div class="bar"><div class="lab">Fit / niche</div><div class="track"><div class="fill" style="width:90%"></div></div><div class="val">4.5</div></div>
+        <div class="bar"><div class="lab">DR / creative</div><div class="track"><div class="fill" style="width:75%"></div></div><div class="val">3.75</div></div>
+      </div>
+      <div class="kv">
+        <div class="row up"><div class="ic">▲</div><div class="txt"><b>Superpower:</b> most senior (10+ yrs), built CRO departments from the ground up, MBA CRO teacher, best communicator/leader. <b>Pushes even MORE aggressive scarcity — zero resistance to the model that's working.</b></div></div>
+        <div class="row rk"><div class="ic">▼</div><div class="txt"><b>Risk:</b> DR case study solid but generic (not standout); didn't flag compliance — needs an internal risk guardrail; did less digging.</div></div>
+      </div>
+      <div class="clients">
+        <span class="cl hot">Suzanne Somers subscription</span><span class="cl hot">Shapermint (9-fig)</span><span class="cl">KitchenAid</span><span class="cl">Prismfly</span>
+      </div>
+      <div class="bestif"><b>Best when we need:</b> a senior leader to own &amp; build the department, aligned with our aggressive DR playbook.</div>
+      <div class="links">
+        <a class="lnk" target="_blank" href="https://fathom.video/share/tu3HpzTw4jfx6Uz1QjoSLA6hVUk5aBhS"><span class="a">▶</span>Screening</a>
+        <a class="lnk" target="_blank" href="https://fathom.video/share/UMjXFixreZJZvyDYa1_a6Hks-KUxxe88"><span class="a">▶</span>Case study</a>
+        <a class="lnk" target="_blank" href="https://linkedin.com/in/brunoborgescro"><span class="a">in</span>LinkedIn</a>
+        <a class="lnk" target="_blank" href="https://brunoborges.com.br"><span class="a">↗</span>Portfolio</a>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="section-title">Scorecard — 5 pillars (green outline = best-in-class)</div>
+  <table>
+    <tr><th>Pillar</th><th>Akansha</th><th>Emannuel</th><th>Hichem</th><th>Bruno</th></tr>
+    <tr><td>CRO chops</td><td><span class="cell g win">5.0</span></td><td><span class="cell g win">5.0</span></td><td><span class="cell g">4.5</span></td><td><span class="cell g">4.5</span></td></tr>
+    <tr><td>Revenue thinking</td><td><span class="cell g win">5.0</span></td><td><span class="cell g win">5.0</span></td><td><span class="cell g">4.5</span></td><td><span class="cell m">4.0</span></td></tr>
+    <tr><td>Ownership / leadership</td><td><span class="cell g win">5.0</span></td><td><span class="cell m">4.0</span></td><td><span class="cell r">3.5</span></td><td><span class="cell g">4.5</span></td></tr>
+    <tr><td>Fit / niche match</td><td><span class="cell m">4.0</span></td><td><span class="cell g">4.5</span></td><td><span class="cell g win">5.0</span></td><td><span class="cell g">4.5</span></td></tr>
+    <tr><td>DR / creative judgment</td><td><span class="cell m">4.0</span></td><td><span class="cell g win">5.0</span></td><td><span class="cell g win">5.0</span></td><td><span class="cell m">3.75</span></td></tr>
+    <tr><td><b>Overall</b></td><td><span class="cell g win">4.6</span></td><td><span class="cell g win">4.6</span></td><td><span class="cell g">4.4</span></td><td><span class="cell g">4.4</span></td></tr>
+  </table>
+
+  <div class="section-title">Niche match — did they work our exact world?</div>
+  <table>
+    <tr><th>Signal</th><th>Akansha</th><th>Emannuel</th><th>Hichem</th><th>Bruno</th></tr>
+    <tr><td>Men's health / ED (direct comp)</td><td><span class="cell m">grooming</span></td><td><span class="cell g win">Marsman + Male MD</span></td><td><span class="cell g win">Forge Men</span></td><td><span class="cell m">wellness</span></td></tr>
+    <tr><td>Supplement</td><td><span class="cell g">✓✓</span></td><td><span class="cell g">✓ Mosh</span></td><td><span class="cell g">✓</span></td><td><span class="cell m">~</span></td></tr>
+    <tr><td>Subscription</td><td><span class="cell g win">✓ $90k proof</span></td><td><span class="cell g">✓</span></td><td><span class="cell g">✓</span></td><td><span class="cell g">✓</span></td></tr>
+    <tr><td>Cold-traffic advertorial</td><td><span class="cell m">~</span></td><td><span class="cell g">✓</span></td><td><span class="cell g">✓</span></td><td><span class="cell m">~</span></td></tr>
+    <tr><td>CheckoutChamp</td><td><span class="cell m">IntelliGems</span></td><td><span class="cell m">~</span></td><td><span class="cell g win">✓✓ expert</span></td><td><span class="cell r">✗</span></td></tr>
+  </table>
+
+  <div class="section-title">Decision lens — pick the archetype, not just the score</div>
+  <div class="lens">
+    <div class="lensbox ak">
+      <div class="q">If our priority is…</div>
+      <div class="who">Akansha</div>
+      <p>Build a real CRO program &amp; team and hit the subscription goal with a proven playbook. Safest "leader + proof" pick.</p>
+    </div>
+    <div class="lensbox em">
+      <div class="q">If our priority is…</div>
+      <div class="who">Emannuel</div>
+      <p>Strategic depth + a risk/compliance brain as spend scales. Knows our exact competitor. Watch the philosophy fit.</p>
+    </div>
+    <div class="lensbox hi">
+      <div class="q">If our priority is…</div>
+      <div class="who">Hichem</div>
+      <p>A hands-on operator who crushes our funnel from day one (Forge/CheckoutChamp). Coach the communication.</p>
+    </div>
+    <div class="lensbox br">
+      <div class="q">If our priority is…</div>
+      <div class="who">Bruno</div>
+      <p>A senior leader/communicator aligned with our aggressive DR — will push the gas. Pair with an internal risk check.</p>
+    </div>
+  </div>
+
+  <div class="section-title">Reference &amp; evidence links</div>
+  <div class="refwrap">
+    <div class="refbox">
+      <h4>📋 Role &amp; process</h4>
+      <a target="_blank" href="https://ultimapeak.com"><span class="a">↗</span>Brand — ultimapeak.com</a>
+      <a target="_blank" href="https://docs.google.com/document/d/1bflVdR7ko9OCpFP144Kod_Bjo4Ffh4IgT8pyTp0bfSc/edit"><span class="a">↗</span>Head of CRO — Job Description</a>
+      <a target="_blank" href="https://tidycal.com/bristic/candidate-interview20250120072247"><span class="a">↗</span>Founder-round booking (TidyCal)</a>
+    </div>
+    <div class="refbox">
+      <h4>🧪 Case-study creative assets</h4>
+      <a target="_blank" href="https://ultimapeak.com/pages/5-reasons-why-blue-pill"><span class="a">↗</span>Listicle A — Winner</a>
+      <a target="_blank" href="https://ultimapeak.com/pages/listicle-5-ways"><span class="a">↗</span>Listicle B — Loser</a>
+      <a target="_blank" href="https://ultimapeak.com/pages/adv-1"><span class="a">↗</span>Advertorial C — Underperformed</a>
+    </div>
+    <div class="refbox">
+      <h4>🏆 Akansha — verified built pages</h4>
+      <a target="_blank" href="https://takethesis.com/fb"><span class="a">↗</span>Take Thesis — quiz funnel</a>
+      <a target="_blank" href="https://www.transparentlabs.com/products/creatine-hmb?variant=39785037103197&selling_plan=1706524765"><span class="a">↗</span>Transparent Labs — subscription LP</a>
+      <a target="_blank" href="https://www.drsquatch.com/pages/subscription-flow"><span class="a">↗</span>Dr. Squatch — subscription flow</a>
+      <a target="_blank" href="https://rawjuicery.com/pages/make-a-box"><span class="a">↗</span>Raw Juicery — subscription builder</a>
+      <a target="_blank" href="https://www.bonescoffee.com/collections/coffee-subscription-bundle-items"><span class="a">↗</span>Bones Coffee — subscription bundle</a>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div class="st">Process: <b>Screening ✓ · Case study ✓ · Founder round →</b> next</div>
+    <div class="st">Comp: <b>all 4 aligned in $5–7k</b> + performance</div>
+    <div class="st">Also in pipeline: Žarko 4.3 (no case study) · Monica ~3.0 (CV only)</div>
+  </div>
+  <div class="legend">Scores 1–5 across 5 pillars, drawn from screening + case-study calls. "Direct comp" = candidate worked a direct men's-health/ED competitor. Overall = average of the 4 core pillars; DR/creative shown separately as it was the decisive case-study test. All finalists confirmed in the $5–7k + performance range.</div>
+
+</div>
+</body>
+</html>
